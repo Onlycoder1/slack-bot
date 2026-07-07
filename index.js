@@ -41,6 +41,30 @@ app.command("/typer2000-catfact", async ({ ack, respond }) => {
   await app.start();
   console.log("bot is running!");
 })();
+app.command("/typer2000-randomfox", async ({ack, respond}) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://randomfox.ca/floof/?ref=apilist.fun")
+    const foxImageUrl = response.data.image;
+    await respond({
+      blocks: [
+        {
+          type: "image",
+          title: {
+            type: "plain_text",
+            text: "Here is a random fox"
+          },
+          image_url: foxImageUrl,
+          alt_text:"cute random fox"
+
+        }
+      ]
+    })
+  } catch (err) {
+    await respond({text: "Failed to find fox."})
+  }
+});
 
 
 
